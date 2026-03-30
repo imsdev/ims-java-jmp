@@ -1,0 +1,48 @@
+//IMSJMP JOB  CLASS=I,MSGCLASS=A,MSGLEVEL=(1,1),TIME=1440                                             
+//*********************************************************************
+//*                                                                    
+//IMSPROC  JCLLIB  ORDER=("YOUR IMS HLQ".PROCLIB)    <===== REPLACE HERE                        
+//*                                                                    
+//DFSJMP   EXEC PROC=DFSJMP,TIME=(1440),                               
+//         RGN=0M,                                                     
+//         AGN=IMS,                                                    
+//         SSM=,               SUBSYS CONNECTION                       
+//         NBA=6,                                                      
+//         OBA=5,                                                      
+//         SOUT='*',              SYSOUT CLASS                         
+//         CL1=002,               TRANSACTION CLASS 1                  
+//         CL2=002,               TRANSACTION CLASS 2                  
+//         CL3=002,               TRANSACTION CLASS 3                  
+//         CL4=002,               TRANSACTION CLASS 4                  
+//         TLIM=10,               MPR TERMINATION LIMIT                
+//         IMSID="****",            IMS NAME             <===== REPLACE HERE               
+//         PWFI=N,                PSEUDO=WFI                          
+//         ENVIRON=DFSJVMEV,      JAVA LIBPATH 64-BIT LIBRARIES       
+//         JVMOPMAS=DFSJVMMS,     JAVA CLASSPATH AND OPTS             
+//         MINTHRD=0,             MINIMUM THREADS                     
+//         MAXTHRD=256,           MAXIMUM THREADS                     
+//         JVM=64                 USE 64-BIT JVM                      
+//**********************************************************          
+//STEPLIB  DD DSN="YOUR IMS HLQ".SDFSRESL,DISP=SHR         <===== REPLACE HERE                 
+//         DD DSN="YOUR IMS HLQ".PGMLIB,DISP=SHR           <===== REPLACE HERE                 
+//         DD DSN=IMS150.SDFSJLIB,DISP=SHR                                                                          
+//**********************************************************          
+//DFSESL   DD DSN="YOUR IMS HLQ".SDFSRESL,DISP=SHR            <===== REPLACE HERE                                    
+//**********************************************************         
+//DFSCTL   DD DISP=SHR,DSN="YOUR IMS HLQ".PROCLIB(DFSSBPRA)   <=== REPLACE HERE                
+//STDOUT   DD SYSOUT=*                                                 
+//STDERR   DD SYSOUT=*                                                 
+//PROCLIB  DD DSN="YOUR IMS HLQ".PROCLIB,DISP=SHR           <=== REPLACE HERE                 
+//DFSSTAT  DD SYSOUT=*                                                 
+//*        SPACE=(125,(2500,100),RLSE,,ROUND)                          
+//SYSPRINT DD SYSOUT=*                                                 
+//SYSTSPRT DD SYSOUT=*                                                 
+//SYSOUT   DD SYSOUT=*                                                 
+//SYSABOUT DD SYSOUT=*                                                 
+//* REXX EXEC SOURCE LOCATION                                          
+//SYSEXEC   DD DISP=SHR,DSN=IMS.V15R1.SDFSEXEC                         
+//* REXX INPUT LOCATION WHEN STACK IS EMPTY                            
+//SYSTSIN  DD *                                                        
+/*                                                                      
+
+

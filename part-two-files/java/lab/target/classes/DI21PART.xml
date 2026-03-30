@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:dbd xmlns:ns2="http://www.ibm.com/ims/DBD" dbdName="DI21PART" encoding="Cp1047" timestamp="1801114081212" xmlSchemaVersion="1">
+    <access dbType="HISAM">
+        <hisam osAccess="VSAM" password="N" datxexit="N">
+            <dataSet ddname="DI21PART" ovflw="DI21PARO">
+                <record reclen1="678" reclen2="0"/>
+            </dataSet>
+        </hisam>
+    </access>
+    <segment name="PARTROOT" imsName="PARTROOT" encoding="Cp1047">
+        <hisam>
+            <bytes maxBytes="50"/>
+            <rules insertionRule="L" deletionRule="L" replacementRule="L" insertionLocation="LAST"/>
+        </hisam>
+        <field name="PARTKEY" imsName="PARTKEY" seqType="U" imsDatatype="C">
+            <startPos>1</startPos>
+            <bytes>17</bytes>
+            <marshaller encoding="Cp1047">
+                <typeConverter>CHAR</typeConverter>
+            </marshaller>
+            <applicationDatatype datatype="CHAR"/>
+        </field>
+        <field name="PARTNAME" imsName="PARTNAME" imsDatatype="C">
+            <startPos>18</startPos>
+            <bytes>12</bytes>
+            <marshaller encoding="Cp1047">
+                <typeConverter>CHAR</typeConverter>
+            </marshaller>
+            <applicationDatatype datatype="CHAR"/>
+        </field>
+        <field name="PARTDESC" imsName="PARTDESC" imsDatatype="C">
+            <startPos>22</startPos>
+            <bytes>21</bytes>
+            <marshaller encoding="Cp1047">
+                <typeConverter>CHAR</typeConverter>
+            </marshaller>
+            <applicationDatatype datatype="CHAR"/>
+        </field>
+        <segment name="STANINFO" imsName="STANINFO" encoding="Cp1047">
+            <hisam>
+                <bytes maxBytes="85"/>
+                <rules insertionRule="L" deletionRule="L" replacementRule="L" insertionLocation="LAST"/>
+            </hisam>
+            <field name="STANKEY" imsName="STANKEY" seqType="U" imsDatatype="C">
+                <startPos>1</startPos>
+                <bytes>2</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STANAUDT" imsName="STANAUDT" imsDatatype="C">
+                <startPos>3</startPos>
+                <bytes>4</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STANDATE" imsName="STANDATE" imsDatatype="C">
+                <startPos>7</startPos>
+                <bytes>10</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STANCHEK" imsName="STANCHEK" imsDatatype="C">
+                <startPos>17</startPos>
+                <bytes>69</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+        </segment>
+        <segment name="STOKSTAT" imsName="STOKSTAT" encoding="Cp1047">
+            <hisam>
+                <bytes maxBytes="160"/>
+                <rules insertionRule="L" deletionRule="L" replacementRule="L" insertionLocation="LAST"/>
+            </hisam>
+            <field name="STOCKEY" imsName="STOCKEY" seqType="U" imsDatatype="C">
+                <startPos>1</startPos>
+                <bytes>16</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STOKDATE" imsName="STOKDATE" imsDatatype="C">
+                <startPos>17</startPos>
+                <bytes>10</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STOKEQUP" imsName="STOKEQUP" imsDatatype="C">
+                <startPos>27</startPos>
+                <bytes>24</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STOKPERS" imsName="STOKPERS" imsDatatype="C">
+                <startPos>41</startPos>
+                <bytes>4</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <field name="STOKLOC" imsName="STOKLOC" imsDatatype="C">
+                <startPos>45</startPos>
+                <bytes>106</bytes>
+                <marshaller encoding="Cp1047">
+                    <typeConverter>CHAR</typeConverter>
+                </marshaller>
+                <applicationDatatype datatype="CHAR"/>
+            </field>
+            <segment name="CYCCOUNT" imsName="CYCCOUNT" encoding="Cp1047">
+                <hisam>
+                    <bytes maxBytes="25"/>
+                    <rules insertionRule="L" deletionRule="L" replacementRule="L" insertionLocation="LAST"/>
+                </hisam>
+                <field name="CYCLKEY" imsName="CYCLKEY" seqType="U" imsDatatype="C">
+                    <startPos>1</startPos>
+                    <bytes>2</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="CYCLDATE" imsName="CYCLDATE" imsDatatype="C">
+                    <startPos>3</startPos>
+                    <bytes>10</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="CYCLTERM" imsName="CYCLTERM" imsDatatype="C">
+                    <startPos>13</startPos>
+                    <bytes>2</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="CYCLRESV" imsName="CYCLRESV" imsDatatype="C">
+                    <startPos>15</startPos>
+                    <bytes>11</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+            </segment>
+            <segment name="BACKORDR" imsName="BACKORDR" encoding="Cp1047">
+                <hisam>
+                    <bytes maxBytes="75"/>
+                    <rules insertionRule="L" deletionRule="L" replacementRule="L" insertionLocation="LAST"/>
+                </hisam>
+                <field name="BACKKEY" imsName="BACKKEY" seqType="U" imsDatatype="C">
+                    <startPos>1</startPos>
+                    <bytes>10</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="BACKDATE" imsName="BACKDATE" imsDatatype="C">
+                    <startPos>11</startPos>
+                    <bytes>10</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="BACKAMT" imsName="BACKAMT" imsDatatype="C">
+                    <startPos>21</startPos>
+                    <bytes>4</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="BACKETA" imsName="BACKETA" imsDatatype="C">
+                    <startPos>25</startPos>
+                    <bytes>10</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+                <field name="BACKSUPL" imsName="BACKSUPL" imsDatatype="C">
+                    <startPos>35</startPos>
+                    <bytes>41</bytes>
+                    <marshaller encoding="Cp1047">
+                        <typeConverter>CHAR</typeConverter>
+                    </marshaller>
+                    <applicationDatatype datatype="CHAR"/>
+                </field>
+            </segment>
+        </segment>
+    </segment>
+</ns2:dbd>

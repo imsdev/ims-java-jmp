@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ns2:psb xmlns:ns2="http://www.ibm.com/ims/PSB" psbName="JMPPARTS" lang="JAVA" compat="N" xmlSchemaVersion="1">
+    <dbPCB name="DBPCB01" dbdName="DI21PART" timestamp="0000000000000" keyLength="43" procopt="AP">
+        <label>DBPCB01</label>
+        <senseg name="PARTROOT">
+            <indices/>
+            <senseg name="STANINFO">
+                <indices/>
+            </senseg>
+            <senseg name="STOKSTAT">
+                <indices/>
+                <senseg name="CYCCOUNT">
+                    <indices/>
+                </senseg>
+                <senseg name="BACKORDR">
+                    <indices/>
+                </senseg>
+            </senseg>
+        </senseg>
+    </dbPCB>
+</ns2:psb>

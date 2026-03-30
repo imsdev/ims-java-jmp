@@ -1,0 +1,48 @@
+//DFS3UACB JOB '&SYSUID',CLASS=A,MSGCLASS=H,                            
+//            NOTIFY=&SYSUID,REGION=0M                                  
+//*******************************************************************   
+//* DFS3UACB GENERATES ACB MEMBERS IN AN ACB LIBRARY BY CALLING THE     
+//* ACB MAINTENANCE UTILITY. IN THE SAME JOB STEP,                      
+//* DFS3UACB INSERTS RECORDS IN THE EXISTING IMS CATALOG BY CALLING     
+//* THE IMS CATALOG POPULATE UTILITY (DFS3PU00)                         
+//*******************************************************************   
+//*                                                                     
+//ACBCATT EXEC PGM=DFS3UACB,REGION=0M                                   
+//*                                                                     
+//STEPLIB DD DSN="YOUR REGION'S HLQ".SDFSRESL,DISP=SHR   <== REPLACE HERE                            
+//PROCLIB DD DSN="YOUR REGION'S HLQ".PROCLIB,DISP=SHR    <== REPLACE HERE                            
+//DFSRESLB DD DSN="YOUR REGION'S HLQ".SDFSRESL,DISP=SHR  <== REPLACE HERE                            
+//SYSPRINT DD SYSOUT=A                                                  
+//SYSOUT  DD SYSOUT=A                                                   
+//SYSABEND DD SYSOUT=*                                                  
+//IMS     DD DSN="YOUR REGION'S HLQ".PSBLIB,DISP=SHR                                 
+//        DD DSN="YOUR REGION'S HLQ".DBDLIB,DISP=SHR                                 
+//ACBCATWK DD SPACE=(CYL,(1,1)),UNIT=SYSDA                              
+//*                                                                    
+//*******************************************************************  
+//* ACBGEN DATASETS                                                    
+//*******************************************************************  
+//IMSACB  DD DSN="YOUR REGION'S HLQ".ACBLIB,DISP=OLD                                
+//SYSUT3  DD UNIT=SYSDA,SPACE=(80,(100,100))                           
+//SYSUT4  DD UNIT=SYSDA,SPACE=(256,(100,100)),DCB=KEYLEN=30            
+//*******************************************************************  
+//* ACBGEN INPUT PARMS TO UPDATE ACBLIB                                
+//*******************************************************************  
+//SYSIN   DD *                                                         
+         BUILD PSB=JMPPARTS                                                                                        
+/*                                                                     
+//*******************************************************************  
+//* POPULATE UTILITY DATASETS                                          
+//*******************************************************************  
+//IMSDSTAG DD DSN="YOUR REGION'S HLQ".DFSCD000.STG,DISP=SHR <== REPLACE HERE                        
+//IMSACB01 DD DSN=*.IMSACB,DISP=OLD                                    
+//SYSINP  DD *                                                         
+MANAGEDACBS=STAGE                                                      
+//DFSVSAMP DD DSN="YOUR REGION'S HLQ".PROCLIB(DFSVSM0D),DISP=SHR <== REPLACE HERE                    
+//*******************************************************************  
+//* UPDATE INPUT PARMS FOR IMS CATALOG POPULATE UTILITY                
+//*******************************************************************  
+//DFS3PPRM DD *                                                        
+BMP,DFS3UACB,DFSCP001,,,,,,,,,,,"YOUR REGION'S NAME"       <== REPLACE HERE                                  
+/*                                                                     
+//                                                                     
