@@ -1,14 +1,14 @@
-# ims-jmp-lab
+# ims-java-jmp
 
 ## Getting Started
-In this lab, you will set up an IMS JMP region that can run a Java application that uses IMS type-2 drivers. 
+In this smple program, you will set up an IMS JMP region that can run a Java application that uses IMS type-2 drivers. 
 This application can IMS message queues to receive and handle input and output messages.
 
 
 
 
 ### Prerequisites
-To complete this lab in your environment, you need the following software:
+To complete this sample program in your environment, you need the following software:
 * Java 17 or later (on z/OS)
 * Visual Studio Code
   
@@ -20,8 +20,8 @@ You also need to understand how to work with the following software:
 * IMS: Intermediate
 
 
-### Download the ims-jmp-lab from GitHub
-Download the ims-jmp-lab project by clicking **Clone or Download** and then selecting **Download ZIP**. 
+### Download the ims-java-jmp from GitHub
+Download the ims-java-jmp project by clicking **Clone or Download** and then selecting **Download ZIP**. 
 
 ## Part one: Creating a PSB for your Java message processing region
 
@@ -32,7 +32,7 @@ Download the ims-jmp-lab project by clicking **Clone or Download** and then sele
 
 ### Step one: Create a new PSB
 
-1. Create a PSB for your JMP region to use. You can find the PSB under ***ims-jbp-lab->part-one-files->JMPPARTS.txt*** 
+1. Create a PSB for your JMP region to use. You can find the PSB under ***ims-java-jmp->part-one-files->JMPPARTS.txt*** 
 
 
 2. Copy this file to your system to your PSBSRC data set or wherever you want to keep your PSB sources.
@@ -112,7 +112,7 @@ QUERY TRANNAME NAME(RUNPARTS) SHOW(ALL)
 
     The parameter LPSBName should be ***JMPPARTS***.
 
-![Tran Check](https://github.ibm.com/ims/ims-java-samples/blob/ab237b5e22399100efe43489140d65894fc939de/ims-java-lab-home/ims-jmp-lab/part-two-files/VerifyTran.png "Tran Check")
+![Tran Check](https://github.com/imsdev/ims-java-jmp/blob/1741093e0d03ced9dd30bfc8dc7482f81e621a58/part-two-files/VerifyTran.png "Tran Check")
 
 
 Congratulations! You now have a PSB and a transaction defined for your JMP region to access.
@@ -123,11 +123,11 @@ Congratulations! You now have a PSB and a transaction defined for your JMP regio
 * Visual Studio Code
 * Required extensions: Project Manager for Java, Java Extension Pack, and Maven for Java
 
-For this lab, you will write a Java application that uses IMS message queues to access and manipulate an IMS database.
+For this sample program, you will write a Java application that uses IMS message queues to access and manipulate an IMS database.
 
 Just like you would with a distributed Java application, you will use the IMS Universal drivers.
 
-This lab's application consists of five files and is already mostly written for you.
+This sampe program's application consists of five files and is already mostly written for you.
 
 The following is a breakdown of what each segment of the application does.
 
@@ -281,9 +281,9 @@ Before proceeding to the next part, be sure you overwrite the ***Username*** and
 
 ## Export your application
 
-1. Export your application as a JAR file. This creates the application in a usable format for the JBP region.
+1. Export your application as a JAR file. This creates the application in a usable format for the JMP region.
 
-    a. In the Java Projects drop down, select the "|->" logo. Select JBPLAB as your main class. You now have a JAR file called JBPLAB.jar.
+    a. In the Java Projects drop down, select the "|->" logo. Select JMPPARTS as your main class. You now have a JAR file called JMPPARTS.jar.
 
 You are now ready to set up your environment for a JMP.
 
@@ -385,7 +385,7 @@ This proclib member maps your Java application to the PSB resource you defined t
 1. Use the left side of the equal sign to specify your PSB name and the right side with be the path to your .class file 
 in your Java application's .jar file. 
 
-    For this lab, you need to add only the following line to your PROCLIB member.
+    For this sample program, you need to add only the following line to your PROCLIB member.
 
 ```
 ********************************************************************** 
@@ -402,7 +402,7 @@ Congratulations! You have successfully set up your Java environment.
 
     This job has some lines that must be modified for it to run in your environment. Those lines are marked. For more information on this procedure, see the [DFSJMP procedure documentation](https://www.ibm.com/docs/en/ims/15.4.0?topic=environments-dfsjmp-procedure)
 
-2. In the first step that calls the DFSJMP proc, replace ***IMSID*** with your IMSID. The other default parameters will likely work for this lab.
+2. In the first step that calls the DFSJMP proc, replace ***IMSID*** with your IMSID. The other default parameters will likely work for this sample program.
 
 **Note that the JVM parm is set to JVM=64. If you use a version of Java that supports 31-bit instructions (Java 8 and lower), this parameter can be set to 31 or 3164 (mixed mode)** 
 **to allow for interoperability with other 31-bit applications.**
