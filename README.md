@@ -39,9 +39,10 @@ Download the ims-java-jmp project by clicking **Clone or Download** and then sel
    
     You might notice that the parameter "LANG=JAVA" is shown at the bottom of this job. This parameter is required for applications using this PSB that are running
 in a JMP region.
+For this lab to work properly DI21PART will need to have its field metadata populated. Otherwise you will need to use or create another DBD with populated field metadata.
 
 
-3. Now that the PSB is copied to your system, run the PSBGEN job.
+1. Now that the PSB is copied to your system, run the PSBGEN job.
 
     If you do not already have a PSBGEN job on your system, there is a sample job called ***PSBGEN.txt*** under the ***part-one-files*** directory.
 
@@ -141,7 +142,7 @@ First, a connection object is created:
 ```
 IMSDataSource ds = new IMSDataSource();
 ds.setDriverType(2); 
-ds.setDatabaseName("xml://JMPPARTS");
+ds.setDatabaseName("JMPPARTS");
 ds.setUser("MYUSER");
 ds.setPassword("MYPASS");
 imsConnection = ds.getConnection();

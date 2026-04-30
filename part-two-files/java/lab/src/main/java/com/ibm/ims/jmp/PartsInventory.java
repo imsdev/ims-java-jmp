@@ -48,7 +48,7 @@ public class PartsInventory {
 
                 IMSDataSource ds = new IMSDataSource();
                 ds.setDriverType(2); 
-                ds.setDatabaseName("xml://JMPPARTS");
+                ds.setDatabaseName("JMPPARTS");
                 ds.setUser("MYUSER");
                 ds.setPassword("MYPASS");
                 imsConnection = ds.getConnection();
