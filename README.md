@@ -30,39 +30,20 @@ Download the ims-java-jmp project by clicking **Clone or Download** and then sel
 * RACF read authority on SMP/E installed IMS libraries
 * RACF update authority on the high-level qualifiers (HLQs)that you are using for the IMS instance libraries
 
-### Step one: Create a new PSB
 
-1. Create a PSB for your JMP region to use. You can find the PSB under ***ims-java-jmp->part-one-files->JMPPARTS.txt*** 
+### Step one: Adding Fields to the Parts Database
+In order to see the "non-key" fields in your program you will need to add several fields to the DI21PART database. The DDL to accomplish this can be found under ***src->resources->DI21PART.ddl***. This code can be ran using your IMS SQL executor of choice (IMS Explorer for VsCode, IMS Explorer for Development, IMS SPUFI). 
 
+### Step two: Create a PSB
 
-2. Copy this file to your system to your PSBSRC data set or wherever you want to keep your PSB sources.
+1. Create a PSB for your JBP region to use. You can find the PSB under ***ims-java-jbp->part-one-files->JBPPARTS.DDL*** 
+
+2.  This code can be ran using your IMS SQL executor of choice (IMS Explorer for VsCode, IMS Explorer for Development, IMS SPUFI). 
+
+3. Your PSB will need to be using your newly populate DI21PART DBD
    
-    You might notice that the parameter "LANG=JAVA" is shown at the bottom of this job. This parameter is required for applications using this PSB that are running
-in a JMP region.
-For this lab to work properly DI21PART will need to have its field metadata populated. Otherwise you will need to use or create another DBD with populated field metadata.
-
-
-1. Now that the PSB is copied to your system, run the PSBGEN job.
-
-    If you do not already have a PSBGEN job on your system, there is a sample job called ***PSBGEN.txt*** under the ***part-one-files*** directory.
-
-    **Important:** Several lines in this job are marked to have an HLQ specified before the job can be run. Correct these lines before moving the file to your system.
-
-If your PSBGEN runs with CC=0000 and a JMPPARTS member was added to your PSBLIB data set, you are ready to move to the next step.
-
-
-### Step two: Run an ACBGEN and populate the catalog
-
-Lastly, you need to run an ACBGEN and populate the catalog with your new PSB.
-
-1. Run a DFS3UACB job. This handles the ACBGEN and catalog population in a single job.
-
-    You can find a sample job called ***DFS3UACB*** under the ***part-one-files*** directory.
-
-    **Important:** Just like the previous jobs, several marked lines in the job needs information replaced before the job can run. Correct the job before copying the file to your system.
-
-If your job completes with CC=0000 and a JMPPARTS member has been added to your ACBLIB, then you are ready to move to the next step.
-
+    You might notice that the parameter "LANG=JAVA" is shown in the DDL. This parameter is required for applications using this PSB that are running
+in a JBP region.
 
 
 ### Step three: Ensure that the PSB is ready to use
