@@ -1,7 +1,7 @@
 # ims-java-jmp
 
 ## Getting Started
-In this smple program, you will set up an IMS JMP region that can run a Java application that uses IMS type-2 drivers. 
+In this sample program, you will set up an IMS JMP region that can run a Java application that uses IMS type-2 drivers. 
 This application can IMS message queues to receive and handle input and output messages.
 
 
