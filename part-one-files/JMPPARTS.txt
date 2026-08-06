@@ -1,8 +1,0 @@
-DBPCB01  PCB TYPE=DB,DBDNAME=DI21PART,PROCOPT=AP,KEYLEN=43              00010000
-         SENSEG NAME=PARTROOT,PARENT=0                                  00020000
-         SENSEG NAME=STANINFO,PARENT=PARTROOT                           00030000
-         SENSEG NAME=STOKSTAT,PARENT=PARTROOT                           00040000
-         SENSEG NAME=CYCCOUNT,PARENT=STOKSTAT                           00050000
-         SENSEG NAME=BACKORDR,PARENT=STOKSTAT                           00060000
-         PSBGEN LANG=JAVA,PSBNAME=JMPPARTS                              00070001
-         END                                                            00080000
